@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mes Amiiiiiiiiis❤️</title>
+
+    <style>
+
+        body{
+            margin:0;
+            padding:0;
+            background-color:black;
+            font-family:Arial, sans-serif;
+            color:#eaf3ef;
+            text-align:center;
+        }
+
+        h1{
+            margin-top:20px;
+            font-size:32px;
+        }
+
+        /* ACCUEIL */
+
+        .welcome{
+            padding:40px 20px;
+        }
+
+        .welcome p{
+            max-width:900px;
+            margin:auto;
+            line-height:1.8;
+        }
+
+        /* GALERIE */
+
+        .gallery{
+            display:none;
+            margin-top:30px;
+        }
+
+        /* CARTE IMAGE + TEXTE */
+
+        .card{
+            background:white;
+            color:black;
+            width:350px;
+            margin:40px auto;
+            padding:20px;
+            border-radius:25px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .card img{
+            width:100%;
+            height:400px;
+            object-fit:cover;
+            border-radius:20px;
+        }
+
+        .card p{
+            margin-top:20px;
+            line-height:1.7;
+            font-size:17px;
+        }
+
+        /* BOUTONS */
+
+        button{
+            padding:12px 25px;
+            margin-top:20px;
+            font-size:18px;
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+            background:#ff008cbb;
+            color:black;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#cc00a0;
+        }
+
+        /* MOT DE FIN */
+
+        .fin{
+            display:none;
+            margin-top:100px;
+            font-size:30px;
+            color:#ff00d4;
+            animation:apparition 2s ease;
+            padding:20px;
+        }
+
+        @keyframes apparition{
+
+            from{
+                opacity:0;
+                transform:translateY(20px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ACCUEIL -->
+
+    <div class="welcome">
+
+        <h1>Bienvenue les amiis ❤️</h1>
+
+        <p>
+            J'ai créé ce site tout spécialement pour vous.
+            Il est loin d'être parfait mais il est fait avec le cœur.
+            C'est ma façon de mettre en lumière toutes vos facettes :
+            entre vos éclats de pagaille, votre calme inspirant,
+            votre soutien précieux ou même votre petite arrogance
+            qui me fait tant rire, chacun de vous apporte une touche
+            unique à ma vie.
+
+            C'est juste un petit espace pour vous dire merci d'être là,
+            de partager mes délires et de rendre mon quotidien plus beau.
+
+            Bonne découverte de votre espace ! ✨
+        </p>
+
+        <!-- BOUTON COMMENCER -->
+
+        <button onclick="startSite()">
+            Commencer
+        </button>
+
+    </div>
+
+    <!-- MUSIQUE -->
+
+    <audio id="music" src="Musique1.mp3" loop></audio>
+
+    <!-- GALERIE -->
+
+    <div class="gallery" id="gallery">
+
+        <div class="card">
+
+            <img id="photo" src="Elmira.jpg" alt="photo">
+
+            <p id="text">
+                Elmiii, ma copine depuis le collège✨Tu rayonnes comme le soleil ☀️
+                Malgré ton air hautain envers ceux que tu ne connais pas,
+                tu es une véritable perle et une amie formidable.
+                Merci pour ton soutien de tous les jours et ton amour 💖
+            </p>
+
+            <button id="nextBtn" onclick="nextImage()">
+                Suivant ➡️
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- MOT DE FIN -->
+
+    <div class="fin" id="motFin">
+
+        ❤️ Pour finir, je dirais que même si on dit souvent que les contraires s'attirent, avec vous je me suis rendu compte que c'est plus « qui s'assemble se ressemble ». Vous êtes un peu mon reflet dans un miroir. Je retrouve une part de mon histoire, de mes rires et de moi-même en chacun de vous. Merci d'être cette safe place et de me supporter tous les jours. Love youuuuu ❤️
+
+    </div>
+
+    <script>
+
+        let index = 0;
+
+        let images = [
+
+            "Elmira.jpg",
+            "Nao.jpg",
+            "Bene.jpg",
+            "Ashley.jpg",
+            "Asaph.jpg",
+            "Schallum.jpg",
+            "Kero.jpg",
+            "Roxi.jpg",
+            "Snapchat-529366001(1).jpg",
+            "Jojo.jpg",
+            "Kamal.jpg",
+            "Bill.jpg",
+            "Faez.jpg",
+            "Rayann.jpg"
+
+        ];
+
+        let texts = [
+
+            "Elmiii, ma copine depuis le collège✨Tu rayonnes comme le soleil ☀️ Malgré ton air hautain envers ceux que tu ne connais pas, tu es une véritable perle et une amie formidable. Merci pour ton soutien de tous les jours et ton amour 💖",
+
+            "Naooo, tu es celle que le Seigneur m'a littéralement envoyée pour me remettre sur le droit chemin. ✨ Ta présence est une bénédiction, et tu es aussi belle que brillante. Ton sourire me fait toujours sourire 💖 Merci de me supporter",
+
+            "Beneee, ma fausse jumelle💕 Ton calme et ton franc-parler me fascinent tous les jours✨ Tes poèmes m'apaisent tellement, et j'admire profondément ton verbe et ta plume. Malgré les hauts et les bats ta tête reste toujours haute. Ne change jamais❤️",
+
+            "Ashley, alias cannibale 🤭 Tu es belle, féroce, forte et intelligente Ton caractère me fascine autant que l'amour que tu donnes. 💖 J'espère de tout cœur que le Seigneur t'aidera, à travers le Saint-Esprit, à bâtir cette relation avec lui à laquelle tu aspires tant. 🙏✨💕",
+
+            "Asaphhhhh, le basketteur originel🏀 Grand pagailleur mais tres lucide, tu sais faire la part des choses. T'es toujours là quand j'ai besoin de toi. Merci pour ta présence et ton attention. Tu es unique, ne change pas 💖",
+
+            "Schallum, mon coach 😂 Même si on ne se connaît pas encore très bien, tu es déjà un très bel ami et une personne formidable. ✨ Un grand merci pour les courbatures et pour ton amitié 😂💖",
+
+            "Keroooo Ash et toi, vous allez tellement bien vous entendre, vous avez exactement le même caractère 😂 Tu es une amie formidable. Même si on ne se parle pas tous les jours, notre amitié reste intacte et la même depuis des années✨ Depuis le collège, tu as toujours été un soutien précieux : dans la prière, dans les études, comme dans la vie de tous les jours. Love you, girl 💕",
+
+            "Roxannnnne, je ne sais pas trop expliquer pourquoi je t'apprécie autant, mais je t'aime énormément. Même si on n'est pas très proches, tu restes une personne formidable que j'aimerai toujours. Love you girl💕",
+
+            "Rodolphoooo, alias Voldemort, le plus mystérieux 😂.Toi, si je commence à parler de toi, je ne vais jamais finir 😂 alors je vais simplement te dire merci. Même si, pour certaines personnes, tu peux paraître un peu hautain 😂, tu es en réalité quelqu’un de formidable : attentionné, drôle et intelligent ✨ Que Dieu te bénisse encore plus que tu ne le souhaites 🙏💕",
+            "Jojooooo, une amitié qui a commencé il n'y a pas si longtemps, mais qui est déjà tellement forte. 👯‍♀️ Tu es tellement inspirante avec ton calme, ton intelligence et ta manière d'être. Merci infiniment d'être là dans ma vie 🌸❤️",
+
+            "Kamaaaallllllllllllllllllllllllll, le grand frère que je n'ai pas eu Tu es toujours là quand j'ai besoin d'aide. ✨ Tu es une personne dotée de tellement de logique, de bon sens et d'amour, que je ne sais même pas par quels mots te complimenter, en fait. Ta manière de prendre à cœur tes valeurs religieuses et morales me fascine tellement 🙏🌟 Que Dieu exauce absolument toutes tes prières. 🤍",
+
+            "Mister President ! D'un ami du primaire devenu un frère en Christ, et aujourd'hui un si bel ami🌟 Je reste toujours aussi sidérée par ton impact discret dans la vie de tes proches, et dans la mienne également. ✨Merci infiniment pour ta présence. Que l'Éternel t'aide à trouver ta voie et à accentuer ta relation avec Lui 🤍",
+
+            "Faez, Faez, Faez Le pagailleur originel 😂 ton intelligence, qui est aussi proportionnelle à ta pagaille, me fera toujours rire. Tu restes une personne tellement aimante, attentionnée et drôle (très drôle, d'ailleurs). Merci d'apporter autant de vie, d'éclats de rire et de bonne humeur au quotidien. Ne change jamais ta belle énergie, tu es une perle 💕",
+
+            "Rayannnn, le meilleur pour la fin (C'est juste pour te donner du gaz, prends pas trop tes ailes non plus 😂). Plus sérieusement, tu es une personne exceptionnelle. Je me demande encore comment on a pu devenir amis, mais j'aime bien ta présence. Même ta manière d'être arrogant me fait rire et bizarrement j'aime bien😂💖 Merci d'être cet ami si précieux, authentique et unique🌟💕"
+
+        ];
+
+        /* COMMENCER */
+
+        function startSite(){
+
+            document.querySelector(".welcome").style.display = "none";
+
+            document.getElementById("gallery").style.display = "block";
+
+            document.getElementById("music").play();
+        }
+
+        /* IMAGE SUIVANTE */
+
+        function nextImage(){
+
+            index++;
+
+            if(index >= images.length){
+
+                document.getElementById("gallery").style.display = "none";
+
+                document.getElementById("motFin").style.display = "block";
+
+                return;
+            }
+
+            document.getElementById("photo").src = images[index];
+
+            document.getElementById("text").innerHTML = texts[index];
+        }
+
+    </script>
+
+</body>
+
+</html>
